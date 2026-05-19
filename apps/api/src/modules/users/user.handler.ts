@@ -1,5 +1,5 @@
 import { Context } from 'hono'
-import { userQueries } from './user.query'
+import { userService } from './user.service'
 import { successResponse, errorResponse } from '../../shared/responses'
 import { NewUser } from './user.schema'
 
@@ -8,7 +8,7 @@ export const userHandlers = {
     const validated = c.req.valid('json') as NewUser
 
     try {
-      const user = await userQueries.create(validated)
+      const user = await userService.createUser(validated)
       return successResponse(c, user, 'User created successfully', 201)
     } catch (e) {
       console.error(e)
@@ -17,7 +17,7 @@ export const userHandlers = {
   },
   list: async (c: Context) => {
     try {
-      const users = await userQueries.listWithTenants()
+      const users = await userService.listUsers()
       return successResponse(c, users)
     } catch (e) {
       console.error(e)

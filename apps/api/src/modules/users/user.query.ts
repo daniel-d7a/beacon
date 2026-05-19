@@ -1,23 +1,19 @@
-import { db } from '../../config/db'
 import { users, tenants } from '@eyad-mega-store/db/schema'
-import { NewUser } from './user.schema'
+import { NewUser, User } from './user.schema'
 import { eq } from 'drizzle-orm'
-import { nanoid } from 'nanoid'
+import { UserRepository } from './user.repository'
+import { db as defaultDb } from '../../config/db'
 
-export const userQueries = {
-  create: async (data: NewUser) => {
-    const id = data.id || nanoid()
-    const [result] = await db.insert(users).values({
-      ...data,
-      id,
-      emailVerified: data.emailVerified ?? false,
-      createdAt: data.createdAt || new Date(),
-      updatedAt: data.updatedAt || new Date(),
-    }).returning()
+export class DrizzleUserRepository implements UserRepository {
+  constructor(private db: any = defaultDb) {}
+
+  async create(data: NewUser): Promise<User> {
+    const [result] = await this.db.insert(users).values(data).returning()
     return result
-  },
-  listWithTenants: async () => {
-    return db.select({
+  }
+
+  async listWithTenants(): Promise<any[]> {
+    return this.db.select({
       id: users.id,
       name: users.name,
       email: users.email,
@@ -31,3 +27,5 @@ export const userQueries = {
     .leftJoin(tenants, eq(users.tenantId, tenants.id))
   }
 }
+
+export const userRepository = new DrizzleUserRepository()

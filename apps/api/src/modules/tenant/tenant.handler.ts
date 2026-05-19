@@ -1,5 +1,5 @@
 import { Context } from 'hono'
-import { tenantQueries } from './tenant.query'
+import { tenantService } from './tenant.service'
 import { successResponse, errorResponse } from '../../shared/responses'
 import { NewTenant } from './tenant.schema'
 
@@ -8,7 +8,7 @@ export const tenantHandlers = {
     const validated = c.req.valid('json') as NewTenant
 
     try {
-      const tenant = await tenantQueries.create(validated)
+      const tenant = await tenantService.createTenant(validated)
       return successResponse(c, tenant, 'Tenant created successfully', 201)
     } catch (e) {
       console.error(e)
@@ -17,7 +17,7 @@ export const tenantHandlers = {
   },
   list: async (c: Context) => {
     try {
-      const tenants = await tenantQueries.getAll()
+      const tenants = await tenantService.getAllTenants()
       return successResponse(c, tenants)
     } catch (e) {
       console.error(e)

@@ -1,7 +1,5 @@
 import { createMiddleware } from 'hono/factory'
-import { db } from '../config/db'
-import { tenants } from '@eyad-mega-store/db/schema'
-import { eq } from 'drizzle-orm'
+import { tenantService } from '../modules/tenant/tenant.service'
 
 export const tenantMiddleware = createMiddleware(async (c, next) => {
   const host = c.req.header('host') || ''
@@ -9,7 +7,7 @@ export const tenantMiddleware = createMiddleware(async (c, next) => {
 
   // TODO: handle the case of the main domain
   if (subdomain && subdomain !== 'localhost' && subdomain !== 'www') {
-    const [tenant] = await db.select().from(tenants).where(eq(tenants.slug, subdomain)).limit(1)
+    const tenant = await tenantService.getTenantBySlug(subdomain)
     if (tenant) {
       c.set('tenantId', tenant.id)
     }

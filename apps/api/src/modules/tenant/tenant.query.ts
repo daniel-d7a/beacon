@@ -1,18 +1,25 @@
-import { db } from '../../config/db'
 import { tenants } from '@eyad-mega-store/db/schema'
-import { NewTenant } from './tenant.schema'
+import { NewTenant, Tenant } from './tenant.schema'
 import { eq } from 'drizzle-orm'
+import { TenantRepository } from './tenant.repository'
+import { db as defaultDb } from '../../config/db'
 
-export const tenantQueries = {
-  create: async (data: NewTenant) => {
-    const [result] = await db.insert(tenants).values(data).returning()
+export class DrizzleTenantRepository implements TenantRepository {
+  constructor(private db: any = defaultDb) {}
+
+  async create(data: NewTenant): Promise<Tenant> {
+    const [result] = await this.db.insert(tenants).values(data).returning()
     return result
-  },
-  getBySlug: async (slug: string) => {
-    const [result] = await db.select().from(tenants).where(eq(tenants.slug, slug)).limit(1)
+  }
+
+  async getBySlug(slug: string): Promise<Tenant | undefined> {
+    const [result] = await this.db.select().from(tenants).where(eq(tenants.slug, slug)).limit(1)
     return result
-  },
-  getAll: async () => {
-    return db.select().from(tenants)
+  }
+
+  async getAll(): Promise<Tenant[]> {
+    return this.db.select().from(tenants)
   }
 }
+
+export const tenantRepository = new DrizzleTenantRepository()

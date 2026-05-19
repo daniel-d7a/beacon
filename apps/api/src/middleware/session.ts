@@ -1,8 +1,8 @@
 import { createMiddleware } from "hono/factory";
-import { auth } from "../config/auth";
+import { authProvider } from "../infra/auth/better-auth.provider";
 
 export const sessionMiddleware = createMiddleware( async (c, next) => {
-	const session = await auth.api.getSession({ headers: c.req.raw.headers });
+	const session = await authProvider.getSession(c.req.raw.headers);
   if (!session) {
         c.set("user", null);
         c.set("session", null);
