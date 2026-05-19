@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@eyad-mega-store/db": ["packages/db/src/index.ts"],
+      "@eyad-mega-store/db/*": ["packages/db/src/*"]
+    }
+  },
+  "exclude": ["node_modules"]
+}

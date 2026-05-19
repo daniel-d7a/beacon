@@ -1,0 +1,21 @@
+{
+  "name": "@eyad-mega-store/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir ./dist"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "zod": "^3.22.0",
+    "nanoid": "^5.0.0",
+    "drizzle-orm": "^0.30.0",
+    "postgres": "^3.4.0",
+    "@eyad-mega-store/db": "workspace:*"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  }
+}
