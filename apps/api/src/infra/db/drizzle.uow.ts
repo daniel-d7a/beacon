@@ -1,4 +1,4 @@
-import { db as defaultDb } from "../../config/db";
+import { db as defaultDb } from "@eyad-mega-store/db";
 import { DrizzleTenantRepository } from "../../modules/tenant/tenant.query";
 import { DrizzleUserRepository } from "../../modules/users/user.query";
 import { UnitOfWork } from "../../shared/unit-of-work";

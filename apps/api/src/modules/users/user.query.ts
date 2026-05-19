@@ -2,7 +2,7 @@ import { users, tenants } from '@eyad-mega-store/db/schema'
 import { NewUser, User } from './user.schema'
 import { eq } from 'drizzle-orm'
 import { UserRepository } from './user.repository'
-import { db as defaultDb } from '../../config/db'
+import { db as defaultDb } from '@eyad-mega-store/db'
 
 export class DrizzleUserRepository implements UserRepository {
   constructor(private db: any = defaultDb) {}

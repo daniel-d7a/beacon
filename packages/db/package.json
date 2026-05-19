@@ -8,14 +8,15 @@
     "./schema": "./src/schema.ts"
   },
   "scripts": {
-    "db:generate": "bunx drizzle-kit generate:pg",
-    "db:push": "bunx drizzle-kit push:pg"
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
-    "drizzle-orm": "^0.30.0",
+    "better-auth": "^1.6.11",
+    "drizzle-orm": "^0.45.2",
     "postgres": "^3.4.0"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.20.0"
+    "drizzle-kit": "^0.31.10"
   }
 }
