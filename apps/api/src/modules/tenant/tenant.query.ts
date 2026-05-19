@@ -1,10 +1,10 @@
 import { db } from '../../config/db'
 import { tenants } from '@eyad-mega-store/db/schema'
-import { CreateTenantInput } from './tenant.schema'
+import { NewTenant } from './tenant.schema'
 import { eq } from 'drizzle-orm'
 
 export const tenantQueries = {
-  create: async (data: CreateTenantInput) => {
+  create: async (data: NewTenant) => {
     const [result] = await db.insert(tenants).values(data).returning()
     return result
   },

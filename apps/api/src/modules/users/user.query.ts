@@ -1,18 +1,18 @@
 import { db } from '../../config/db'
 import { users, tenants } from '@eyad-mega-store/db/schema'
-import { CreateUserInput } from './user.schema'
+import { NewUser } from './user.schema'
 import { eq } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
 
 export const userQueries = {
-  create: async (data: CreateUserInput) => {
-    const id = nanoid()
+  create: async (data: NewUser) => {
+    const id = data.id || nanoid()
     const [result] = await db.insert(users).values({
       ...data,
       id,
-      emailVerified: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      emailVerified: data.emailVerified ?? false,
+      createdAt: data.createdAt || new Date(),
+      updatedAt: data.updatedAt || new Date(),
     }).returning()
     return result
   },

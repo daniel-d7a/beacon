@@ -3,13 +3,7 @@ import { db } from '../config/db'
 import { tenants } from '@eyad-mega-store/db/schema'
 import { eq } from 'drizzle-orm'
 
-export type TenantContext = {
-  Variables: {
-    tenantId: string | null
-  }
-}
-
-export const tenantMiddleware = createMiddleware<TenantContext>(async (c, next) => {
+export const tenantMiddleware = createMiddleware(async (c, next) => {
   const host = c.req.header('host') || ''
   const subdomain = host.split('.')[0]
 

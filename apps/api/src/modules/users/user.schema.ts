@@ -1,10 +1,10 @@
-import { z } from 'zod'
+import { createInsertSchema, createSelectSchema } from 'drizzle-zod'
+import { users } from '@eyad-mega-store/db/schema'
 
-export const createUserSchema = z.object({
-  name: z.string().min(2).max(100),
-  email: z.string().email(),
-  role: z.enum(['SUPER_ADMIN', 'STORE_ADMIN', 'CUSTOMER']),
-  tenantId: z.string().uuid().optional(),
+export const selectUserSchema = createSelectSchema(users)
+export const insertUserSchema = createInsertSchema(users, {
+  email: (schema) => schema.email.email(),
 })
 
-export type CreateUserInput = z.infer<typeof createUserSchema>
+export type User = typeof users.$inferSelect
+export type NewUser = typeof users.$inferInsert
