@@ -1,27 +1,27 @@
-import { Context } from 'hono'
+import { RouteHandler } from '@hono/zod-openapi'
 import { tenantService } from './tenant.service'
-import { successResponse, errorResponse } from '../../shared/responses'
-import { NewTenant } from './tenant.schema'
+import { createTenantRoute, listTenantsRoute } from './tenant.routes'
 
-export const tenantHandlers = {
-  create: async (c: Context) => {
-    const validated = c.req.valid('json') as NewTenant
+const create: RouteHandler<typeof createTenantRoute> = async (c) => {
+  const validated = c.req.valid('json')
 
-    try {
-      const tenant = await tenantService.createTenant(validated)
-      return successResponse(c, tenant, 'Tenant created successfully', 201)
-    } catch (e) {
-      console.error(e)
-      return errorResponse(c, 'Failed to create tenant', 500)
-    }
-  },
-  list: async (c: Context) => {
-    try {
-      const tenants = await tenantService.getAllTenants()
-      return successResponse(c, tenants)
-    } catch (e) {
-      console.error(e)
-      return errorResponse(c, 'Failed to list tenants', 500)
-    }
+  try {
+    const tenant = await tenantService.createTenant(validated)
+    return c.json({ success: true, message: 'Tenant created successfully', data: tenant }, 201)
+  } catch (e) {
+    console.error(e)
+    return c.json({ success: false, message: 'Failed to create tenant' }, 500)
   }
 }
+
+const list: RouteHandler<typeof listTenantsRoute> = async (c) => {
+  try {
+    const tenants = await tenantService.getAllTenants()
+    return c.json({ success: true, message: 'Success', data: tenants }, 200)
+  } catch (e) {
+    console.error(e)
+    return c.json({ success: false, message: 'Failed to list tenants' }, 500)
+  }
+}
+
+export const tenantHandlers = { create, list }

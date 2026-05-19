@@ -1,4 +1,5 @@
-import { Hono } from 'hono'
+import { OpenAPIHono } from '@hono/zod-openapi'
+import { apiReference } from '@scalar/hono-api-reference'
 import { auth } from './config/auth'
 import { env } from './config/env'
 import { corsMiddleware } from './middleware/cors'
@@ -7,7 +8,7 @@ import tenantRoutes from './modules/tenant/tenant.routes'
 import userRoutes from './modules/users/user.routes'
 import { Context } from './types/context'
 
-const app = new Hono<Context>()
+const app = new OpenAPIHono<Context>()
 
 // Middleware
 app.use("/api/auth/*", corsMiddleware)
@@ -32,12 +33,23 @@ app.get('/', (c) => {
 })
 
 // API Versioning
-const v1 = new Hono<Context>()
+const v1 = new OpenAPIHono<Context>()
 
 v1.route('/tenants', tenantRoutes)
 v1.route('/users', userRoutes)
 
 app.route('/api/v1', v1)
+
+// OpenAPI Documentation
+app.doc('/doc', {
+  openapi: '3.0.0',
+  info: {
+    version: '1.0.0',
+    title: 'Eyad Mega Store API',
+  },
+})
+
+app.get('/ui', apiReference({ spec: { url: '/doc' } }))
 
 export default {
   port: parseInt(env.PORT),
