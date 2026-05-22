@@ -21,6 +21,10 @@ export const auth = betterAuth({
         required: false,
         input: false, // assigned server-side on invite/signup
       },
+      phone:{
+        type: "string",
+        required: false,
+      }
     },
   },
   emailAndPassword: {
