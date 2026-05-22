@@ -16,6 +16,7 @@
     "@hono/zod-openapi": "^1.4.0",
     "@hono/zod-validator": "^0.8.0",
     "@scalar/hono-api-reference": "^0.10.16",
+    "@types/node": "^25.9.1",
     "better-auth": "^1.6.11",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",

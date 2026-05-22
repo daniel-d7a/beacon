@@ -1,4 +1,4 @@
-import { auth } from '../../config/auth';
+import { auth } from '../../lib/auth';
 import { AuthProvider } from '../../shared/auth.provider';
 
 export class BetterAuthProvider implements AuthProvider {
