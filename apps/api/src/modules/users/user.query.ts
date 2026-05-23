@@ -1,5 +1,5 @@
 import { users, tenants } from '@eyad-mega-store/db/schema'
-import { NewUser, User } from './user.schema'
+import { NewUser, User } from '@eyad-mega-store/schemas'
 import { eq } from 'drizzle-orm'
 import { UserRepository } from './user.repository'
 import { db as defaultDb } from '@eyad-mega-store/db'

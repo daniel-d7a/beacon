@@ -15,6 +15,7 @@
       "dependencies": {
         "@asteasolutions/zod-to-openapi": "^8.5.0",
         "@eyad-mega-store/db": "workspace:*",
+        "@eyad-mega-store/schemas": "workspace:*",
         "@hono/swagger-ui": "^0.6.1",
         "@hono/zod-openapi": "^1.4.0",
         "@hono/zod-validator": "^0.8.0",
@@ -60,6 +61,16 @@
       },
       "devDependencies": {
         "drizzle-kit": "^0.31.10",
+      },
+    },
+    "packages/schemas": {
+      "name": "@eyad-mega-store/schemas",
+      "version": "0.1.0",
+      "dependencies": {
+        "@eyad-mega-store/db": "workspace:*",
+        "@hono/zod-openapi": "^1.4.0",
+        "drizzle-zod": "^0.8.3",
+        "zod": "^3.23.8",
       },
     },
   },
@@ -183,6 +194,8 @@
     "@eyad-mega-store/api": ["@eyad-mega-store/api@workspace:apps/api"],
 
     "@eyad-mega-store/db": ["@eyad-mega-store/db@workspace:packages/db"],
+
+    "@eyad-mega-store/schemas": ["@eyad-mega-store/schemas@workspace:packages/schemas"],
 
     "@eyad-mega-store/web": ["@eyad-mega-store/web@workspace:apps/web"],
 

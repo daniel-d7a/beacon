@@ -7,7 +7,7 @@ export const tenantMiddleware = createMiddleware(async (c, next) => {
 
   // TODO: handle the case of the main domain
   if (subdomain && subdomain !== 'localhost' && subdomain !== 'www') {
-    const tenant = await tenantService.getTenantBySlug(subdomain)
+    const tenant = await tenantService.getTenantBySubdomain(subdomain)
     if (tenant) {
       c.set('tenantId', tenant.id)
     }

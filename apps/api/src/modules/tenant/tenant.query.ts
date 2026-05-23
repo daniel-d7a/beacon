@@ -1,5 +1,5 @@
 import { tenants } from '@eyad-mega-store/db/schema'
-import { NewTenant, Tenant } from './tenant.schema'
+import { NewTenant, Tenant, UpdateTenant } from '@eyad-mega-store/schemas'
 import { eq } from 'drizzle-orm'
 import { TenantRepository } from './tenant.repository'
 import { db as defaultDb } from '@eyad-mega-store/db'
@@ -12,8 +12,18 @@ export class DrizzleTenantRepository implements TenantRepository {
     return result
   }
 
-  async getBySlug(slug: string): Promise<Tenant | undefined> {
-    const [result] = await this.db.select().from(tenants).where(eq(tenants.slug, slug)).limit(1)
+  async getBySubdomain(subdomain: string): Promise<Tenant | undefined> {
+    const [result] = await this.db.select().from(tenants).where(eq(tenants.subdomain, subdomain)).limit(1)
+    return result
+  }
+
+  async getById(id: string): Promise<Tenant | undefined> {
+    const [result] = await this.db.select().from(tenants).where(eq(tenants.id, id)).limit(1)
+    return result
+  }
+
+  async update(id: string, data: UpdateTenant): Promise<Tenant> {
+    const [result] = await this.db.update(tenants).set(data).where(eq(tenants.id, id)).returning()
     return result
   }
 

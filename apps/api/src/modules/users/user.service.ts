@@ -1,5 +1,5 @@
 import { UnitOfWork } from '../../shared/unit-of-work';
-import { NewUser, User } from './user.schema';
+import { NewUser, User } from '@eyad-mega-store/schemas';
 import { nanoid } from 'nanoid';
 
 export class UserService {
