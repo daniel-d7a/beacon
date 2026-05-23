@@ -1,6 +1,6 @@
 import { studentService } from "@/modules/student/student.service";
 import { StudentResourceSchema } from "@eyad-mega-store/schemas";
-import { SuccessSchema } from "@/shared/responses";
+import { ErrorSchema, SuccessSchema } from "@/shared/responses";
 import { createRoute, defineOpenAPIRoute } from "@hono/zod-openapi";
 import { z } from "zod";
 
@@ -31,6 +31,10 @@ export const getStudentRoute = defineOpenAPIRoute({
       200: {
         content: { "application/json": { schema: SuccessSchema(StudentResourceSchema) } },
         description: "Student profile",
+      },
+      404: {
+        content: { "application/json": { schema: ErrorSchema } },
+        description: "Student not found",
       },
     },
   }),

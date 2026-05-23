@@ -5,7 +5,7 @@ import { DrizzleStudentRepository } from "../../modules/student/student.query";
 import { UnitOfWork } from "../../shared/unit-of-work";
 
 export class DrizzleUnitOfWork implements UnitOfWork {
-  constructor(private db: any = defaultDb) {}
+  constructor(private db: any = defaultDb) { }
 
   get users() {
     return new DrizzleUserRepository(this.db);

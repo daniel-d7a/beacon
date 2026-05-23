@@ -1,5 +1,6 @@
 import { tenants } from "@eyad-mega-store/db/schema";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import * as z from "zod";
 
 export const selectTenantSchema = createSelectSchema(tenants);
 export const insertTenantSchema = createInsertSchema(tenants, {
@@ -13,10 +14,13 @@ export const updateTenantSchema = insertTenantSchema.partial();
 
 export const TenantResourceSchema = selectTenantSchema.transform((data) => ({
   id: data.id,
-  name: data.companyName,
+  companyName: data.companyName,
+  companyDescription: data.companyDescription,
   subdomain: data.subdomain,
   status: data.status,
   createdAt: data.createdAt,
+  updatedAt: data.updatedAt,
+  deletedAt: data.deletedAt
 }));
 
 export type Tenant = typeof tenants.$inferSelect;

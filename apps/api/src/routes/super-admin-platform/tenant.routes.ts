@@ -1,6 +1,6 @@
 import { tenantService } from "@/modules/tenant/tenant.service";
 import { insertTenantSchema, TenantResourceSchema, updateTenantSchema } from "@eyad-mega-store/schemas";
-import { SuccessSchema } from "@/shared/responses";
+import { ErrorSchema, SuccessSchema } from "@/shared/responses";
 import { createRoute, defineOpenAPIRoute } from "@hono/zod-openapi";
 import { z } from "zod";
 
@@ -31,6 +31,10 @@ export const getTenantRoute = defineOpenAPIRoute({
       200: {
         content: { "application/json": { schema: SuccessSchema(TenantResourceSchema) } },
         description: "Tenant profile",
+      },
+      404: {
+        content: { "application/json": { schema: ErrorSchema } },
+        description: "Tenant not found",
       },
     },
   }),
@@ -75,6 +79,10 @@ export const updateTenantRoute = defineOpenAPIRoute({
       200: {
         content: { "application/json": { schema: SuccessSchema(TenantResourceSchema) } },
         description: "Tenant updated",
+      },
+      404: {
+        content: { "application/json": { schema: ErrorSchema } },
+        description: "Tenant not found",
       },
     },
   }),

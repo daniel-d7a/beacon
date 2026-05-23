@@ -1,5 +1,8 @@
 {
   "compilerOptions": {
+    "types": [
+      "node"
+    ],
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -8,9 +11,21 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@eyad-mega-store/db": ["packages/db/src/index.ts"],
-      "@eyad-mega-store/db/*": ["packages/db/src/*"]
+      "@eyad-mega-store/db": [
+        "packages/db/src/index.ts"
+      ],
+      "@eyad-mega-store/db/*": [
+        "packages/db/src/*"
+      ],
+      "@eyad-mega-store/schemas": [
+        "packages/schemas/src/index.ts"
+      ],
+      "@eyad-mega-store/schemas/*": [
+        "packages/schemas/src/*"
+      ]
     }
   },
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

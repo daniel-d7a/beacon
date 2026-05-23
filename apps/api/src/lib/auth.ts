@@ -13,7 +13,7 @@ export const auth = betterAuth({
   user: {
     additionalFields: {
       // role: {
-      //   type: ["super_admin", "tenant", "student"] as const,
+      //   type: "string",
       //   required: true,
       //   defaultValue: "student",
       //   input: false, // never let users set their own role

@@ -1,7 +1,7 @@
 import { z } from '@hono/zod-openapi'
 import { Context } from 'hono'
 import { ContentfulStatusCode } from 'hono/utils/http-status'
-import { ZodSchema } from 'zod'
+import { ZodType } from 'zod'
 
 export const successResponse = (c: Context, data: any, message = 'Success', status: ContentfulStatusCode = 200) => {
   return c.json({
@@ -19,7 +19,7 @@ export const errorResponse = (c: Context, message = 'Error', status: ContentfulS
   }, status)
 }
 
-export const SuccessSchema = (dataSchema: ZodSchema) => z.object({
+export const SuccessSchema = (dataSchema: ZodType) => z.object({
   success: z.boolean().openapi({ example: true }),
   message: z.string().openapi({ example: 'Success' }),
   data: dataSchema

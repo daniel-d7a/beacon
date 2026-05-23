@@ -24,7 +24,7 @@
     "hono": "^4.0.0",
     "nanoid": "^5.0.0",
     "postgres": "^3.4.0",
-    "zod": "^3.22.0"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "bun-types": "latest"
