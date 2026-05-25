@@ -1,5 +1,6 @@
 import { UnitOfWork } from '../../shared/unit-of-work';
 import { NewTenant, Tenant, UpdateTenant } from '@eyad-mega-store/schemas';
+import { QueryParams } from '@/shared/query-builder';
 
 export class TenantService {
   constructor(private uow: UnitOfWork) {}
@@ -8,8 +9,8 @@ export class TenantService {
     return this.uow.tenants.create(data);
   }
 
-  async getAllTenants(): Promise<Tenant[]> {
-    return this.uow.tenants.getAll();
+  async getAllTenants(params: QueryParams): Promise<{ items: Tenant[]; total: number }> {
+    return this.uow.tenants.getAll(params);
   }
 
   async getTenantBySubdomain(subdomain: string): Promise<Tenant | undefined> {

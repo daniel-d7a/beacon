@@ -13,9 +13,9 @@ export const getPagination = (query: PaginationQuery) => {
   return { limit, offset }
 }
 
-export const paginatedResponse = (data: any[], total: number, page: number, limit: number) => {
+export const paginatedResponse = <TData>(data: TData[], total: number, page: number, limit: number) => {
   return {
-    items: data,
+    data,
     meta: {
       total,
       page,

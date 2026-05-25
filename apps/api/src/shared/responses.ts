@@ -19,11 +19,25 @@ export const errorResponse = (c: Context, message = 'Error', status: ContentfulS
   }, status)
 }
 
+export const metaSchema = z.object({
+  total: z.number().openapi({ example: 10 }),
+  page: z.number().openapi({ example: 1 }),
+  limit: z.number().openapi({ example: 10 }),
+  totalPages: z.number().openapi({ example: 1 }),
+})
+
 export const SuccessSchema = (dataSchema: ZodType) => z.object({
   success: z.boolean().openapi({ example: true }),
   message: z.string().openapi({ example: 'Success' }),
-  data: dataSchema
+  data: dataSchema,
 })
+
+export const PaginatedSuccessSchema = (dataSchema: ZodType) =>
+  SuccessSchema(dataSchema)
+    .extend({
+      meta: metaSchema,
+      data: z.array(dataSchema)
+    })
 
 export const ErrorSchema = z.object({
   success: z.boolean().openapi({ example: false }),

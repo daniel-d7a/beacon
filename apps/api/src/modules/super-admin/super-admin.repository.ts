@@ -2,19 +2,31 @@ import { db as defaultDb, tenants, students, courses, enrollments } from "@eyad-
 import { count } from "drizzle-orm";
 
 export class SuperAdminRepository {
-  constructor(private db: any = defaultDb) {}
+  constructor(private db = defaultDb) { }
 
   async getDashboardStats() {
-    const [tenantsCount] = await this.db.select({ count: count() }).from(tenants);
-    const [studentsCount] = await this.db.select({ count: count() }).from(students);
-    const [coursesCount] = await this.db.select({ count: count() }).from(courses);
-    const [enrollmentsCount] = await this.db.select({ count: count() }).from(enrollments);
+    const tenantsCountQuery = this.db.select({ count: count() }).from(tenants);
+    const studentsCountQuery = this.db.select({ count: count() }).from(students);
+    const coursesCountQuery = this.db.select({ count: count() }).from(courses);
+    const enrollmentsCountQuery = this.db.select({ count: count() }).from(enrollments);
+
+    const [
+      [tenantsResult],
+      [studentsResult],
+      [coursesResult],
+      [enrollmentsResult]
+    ] = await Promise.all([
+      tenantsCountQuery,
+      studentsCountQuery,
+      coursesCountQuery,
+      enrollmentsCountQuery,
+    ]);
 
     return {
-      totalTenants: Number(tenantsCount.count),
-      totalStudents: Number(studentsCount.count),
-      totalCourses: Number(coursesCount.count),
-      totalEnrollments: Number(enrollmentsCount.count),
+      totalTenants: Number(tenantsResult.count),
+      totalStudents: Number(studentsResult.count),
+      totalCourses: Number(coursesResult.count),
+      totalEnrollments: Number(enrollmentsResult.count),
     };
   }
 }

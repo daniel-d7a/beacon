@@ -1,27 +1,32 @@
 import { tenants } from "@eyad-mega-store/db/schema";
-import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { createInsertSchema, createSelectSchema, createUpdateSchema } from "drizzle-zod";
 import * as z from "zod";
 
 export const selectTenantSchema = createSelectSchema(tenants);
+
 export const insertTenantSchema = createInsertSchema(tenants, {
   subdomain: (schema) =>
     schema.regex(
       /^[a-z0-9-]+$/,
       "Subdomain must be lowercase alphanumeric with hyphens"
     ),
-});
-export const updateTenantSchema = insertTenantSchema.partial();
+}).omit({ id: true, createdAt: true, updatedAt: true, deletedAt: true });
 
-export const TenantResourceSchema = selectTenantSchema.transform((data) => ({
-  id: data.id,
-  companyName: data.companyName,
-  companyDescription: data.companyDescription,
-  subdomain: data.subdomain,
-  status: data.status,
-  createdAt: data.createdAt,
-  updatedAt: data.updatedAt,
-  deletedAt: data.deletedAt
-}));
+export const updateTenantSchema = createUpdateSchema(tenants, {
+  subdomain: (schema) =>
+    schema.regex(
+      /^[a-z0-9-]+$/,
+      "Subdomain must be lowercase alphanumeric with hyphens"
+    ),
+}).omit({ id: true, createdAt: true, updatedAt: true, deletedAt: true });
+
+export const TenantWithRelationsSchema = selectTenantSchema.extend({
+  // TODO: add courses schema here, make it nullable
+  // courses: 
+})
+
+
+export const TenantResourceSchema = TenantWithRelationsSchema.transform((data) => ({ ...data }));
 
 export type Tenant = typeof tenants.$inferSelect;
 export type NewTenant = typeof tenants.$inferInsert;
