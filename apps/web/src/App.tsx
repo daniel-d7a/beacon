@@ -10,7 +10,7 @@ function Content() {
   const { LL } = useI18nContext()
   return (
     <div>
-      <h1>Eyad Mega Store</h1>
+      <h1>It's not Eyad Mega Store, it's Beacon</h1>
       <p>{LL.HI({ name: 'User' })}</p>
     </div>
   )
